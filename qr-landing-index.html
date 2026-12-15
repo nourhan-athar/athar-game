@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>أَثَر — خطوة بخطوة... سيب أثرك الجميل!</title>
+    <meta name="description" content="لعبة مواقف واختيارات ضد التنمر للأطفال من 8 إلى 12 سنة" />
+    <style>
+      :root{
+        --cream:#fff8ec;
+        --cream-2:#fff1d9;
+        --ink:#33264d;
+        --ink-soft:#6b5f85;
+        --pink:#e93d82;
+        --pink-dark:#c81e63;
+        --purple:#7c3aed;
+        --purple-dark:#5b21b6;
+        --turq:#0db5a6;
+        --turq-dark:#078579;
+        --orange:#f59e0b;
+        --orange-dark:#d97706;
+        --card:#ffffff;
+        --line:#f0e2c8;
+      }
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%}
+      body{
+        margin:0;
+        font-family:Calibri,"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;
+        color:var(--ink);
+        background:
+          radial-gradient(560px 360px at 110% -60px, rgba(233,61,130,.16), transparent 65%),
+          radial-gradient(520px 380px at -10% 22%, rgba(13,181,166,.16), transparent 65%),
+          radial-gradient(600px 420px at 50% 115%, rgba(245,158,11,.18), transparent 65%),
+          linear-gradient(180deg,var(--cream) 0%,var(--cream-2) 100%);
+        min-height:100svh;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      }
+      .wrap{
+        max-width:640px;
+        margin:0 auto;
+        padding:20px 18px 22px;
+        display:flex;
+        flex-direction:column;
+        min-height:100svh;
+      }
+
+      /* ---------- brand ---------- */
+      .brand{
+        display:flex;align-items:center;justify-content:center;gap:12px;
+        margin-bottom:6px;
+      }
+      .brand .mark{width:48px;height:48px;flex:0 0 auto}
+      .brand .name{
+        font-size:38px;font-weight:800;line-height:1;letter-spacing:0;
+        color:var(--purple-dark);
+      }
+      .brand .name .dot{color:var(--pink)}
+
+      /* stepping-stone path */
+      .steps{
+        display:flex;justify-content:center;align-items:flex-end;gap:14px;
+        margin:6px 0 0;
+      }
+      .steps i{
+        display:block;border-radius:999px;
+      }
+      .steps i:nth-child(1){width:14px;height:14px;background:var(--turq);transform:translateY(0)}
+      .steps i:nth-child(2){width:17px;height:17px;background:var(--orange);transform:translateY(-7px)}
+      .steps i:nth-child(3){width:20px;height:20px;background:var(--pink);transform:translateY(-14px)}
+      .steps i:nth-child(4){width:17px;height:17px;background:var(--purple);transform:translateY(-7px)}
+      .steps i:nth-child(5){width:14px;height:14px;background:var(--turq);transform:translateY(0)}
+
+      /* ---------- headline ---------- */
+      h1{
+        margin:8px 0 0;
+        text-align:center;
+        font-size:clamp(32px,9vw,50px);
+        line-height:1.35;
+        font-weight:800;
+        color:var(--ink);
+        text-wrap:balance;
+      }
+      h1 .hl-pink{color:var(--pink-dark)}
+      h1 .hl-purple{color:var(--purple)}
+      .subline{
+        margin:8px auto 0;
+        text-align:center;
+        font-size:clamp(19px,5.4vw,24px);
+        line-height:1.7;
+        font-weight:700;
+        color:var(--turq-dark);
+        text-wrap:balance;
+      }
+      .definition{
+        margin:14px auto 0;
+        max-width:520px;
+        text-align:center;
+        font-size:18px;
+        line-height:1.9;
+        color:var(--ink-soft);
+        background:rgba(255,255,255,.72);
+        border:2px solid var(--line);
+        border-radius:18px;
+        padding:10px 16px;
+      }
+      .definition strong{color:var(--ink)}
+      .definition .age{
+        display:inline-block;
+        background:#efe7ff;color:var(--purple-dark);
+        font-weight:800;border-radius:999px;
+        padding:1px 12px;margin-inline-start:2px;
+        white-space:nowrap;
+      }
+
+      /* ---------- buttons ---------- */
+      .actions{
+        margin-top:22px;
+        display:flex;flex-direction:column;gap:12px;
+      }
+      .btn{
+        display:flex;align-items:center;gap:16px;
+        min-height:80px;
+        padding:12px 16px;
+        border-radius:24px;
+        text-decoration:none;
+        color:#fff;
+        box-shadow:0 10px 22px rgba(51,38,77,.16);
+        transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+        -webkit-tap-highlight-color:transparent;
+      }
+      .btn:active{transform:scale(.985)}
+      @media (hover:hover){
+        .btn:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 14px 28px rgba(51,38,77,.2)}
+      }
+      .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+      .btn .icon{
+        flex:0 0 auto;
+        width:50px;height:50px;border-radius:18px;
+        background:rgba(255,255,255,.24);
+        display:grid;place-items:center;
+      }
+      .btn .icon svg{width:30px;height:30px;display:block}
+      .btn .text{flex:1 1 auto;min-width:0}
+      .btn .label{
+        display:block;
+        font-size:clamp(26px,7vw,32px);
+        font-weight:800;line-height:1.35;
+      }
+      .btn .hint{
+        display:block;
+        font-size:16.5px;line-height:1.65;font-weight:600;
+        color:rgba(255,255,255,.92);
+      }
+      .btn .chev{flex:0 0 auto;opacity:.9}
+      .btn .chev svg{width:24px;height:24px;display:block}
+
+      .btn-play{background:linear-gradient(135deg,var(--pink) 0%,var(--purple) 100%)}
+      .btn-video{background:linear-gradient(135deg,#14c8b8 0%,var(--turq-dark) 100%)}
+      .btn-guide{
+        background:var(--card);
+        color:var(--ink);
+        border:3px solid var(--orange);
+        box-shadow:0 10px 22px rgba(217,119,6,.16);
+      }
+      .btn-guide .icon{background:#fff3df}
+      .btn-guide .hint{color:var(--ink-soft)}
+      .btn-guide .chev{color:var(--orange-dark)}
+
+      /* ---------- footer ---------- */
+      footer{
+        margin-top:auto;
+        padding-top:24px;
+        text-align:center;
+      }
+      .foot-line{
+        width:120px;height:5px;border-radius:999px;margin:0 auto 16px;
+        background:linear-gradient(90deg,var(--pink),var(--orange),var(--turq),var(--purple));
+      }
+      .team{
+        margin:0;
+        font-size:17px;font-weight:700;line-height:1.8;color:var(--ink);
+      }
+      .team .sep{color:var(--pink);font-weight:800;padding:0 4px}
+      .helpline{
+        margin:12px auto 0;
+        display:inline-flex;align-items:center;gap:10px;
+        min-height:48px;
+        padding:8px 20px;
+        border-radius:999px;
+        background:#fff;
+        border:2px solid #ffd9e7;
+        color:var(--pink-dark);
+        font-size:18px;font-weight:800;
+        text-decoration:none;
+        -webkit-tap-highlight-color:transparent;
+      }
+      .helpline svg{width:22px;height:22px;flex:0 0 auto}
+      .helpline .num{
+        direction:ltr;unicode-bidi:isolate;
+        font-size:22px;letter-spacing:1px;
+      }
+      .helpline:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+      @media (min-width:700px){
+        .wrap{padding-top:44px}
+        .btn{min-height:96px;padding:18px 24px}
+      }
+      @media (prefers-reduced-motion:reduce){
+        .btn{transition:none}
+        .btn:hover,.btn:active{transform:none}
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="brand" aria-label="أَثَر">
+        <!-- closed-loop heart mark in game colours -->
+        <svg class="mark" viewBox="0 0 64 64" role="img" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="loop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#0db5a6"/>
+              <stop offset=".55" stop-color="#7c3aed"/>
+              <stop offset="1" stop-color="#e93d82"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 56c-14-8.6-22-16.4-22-26.2C10 20.6 16.4 14 24 14c4 0 6.8 1.9 8 4.4C33.2 15.9 36 14 40 14c7.6 0 14 6.6 14 15.8C54 39.6 46 47.4 32 56Z"
+                fill="none" stroke="url(#loop)" stroke-width="5.5" stroke-linejoin="round"/>
+          <path d="M32 45c-7.4-4.7-11.5-8.9-11.5-14 0-4.6 3.2-7.8 7-7.8 2 0 3.5 1 4.5 2.4 1-1.4 2.5-2.4 4.5-2.4 3.8 0 7 3.2 7 7.8 0 5.1-4.1 9.3-11.5 14Z"
+                fill="#f59e0b"/>
+        </svg>
+        <span class="name">أَثَر<span class="dot">.</span></span>
+      </div>
+
+      <div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+      <h1>خطوة بخطوة...<br /><span class="hl-pink">سيب أثرك</span> <span class="hl-purple">الجميل!</span></h1>
+
+      <p class="subline">رحلة ممتعة من الاختيارات والمواقف مع أصحابك</p>
+
+      <p class="definition">
+        <strong>لعبة مواقف واختيارات ضد التنمر</strong>
+        للأطفال من <span class="age">8 إلى 12 سنة</span>
+      </p>
+
+      <nav class="actions" aria-label="روابط اللعبة">
+        <a class="btn btn-play" href="https://nourhan-athar.github.io/athar-game/" target="_blank" rel="noopener">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="#fff"/></svg>
+          </span>
+          <span class="text">
+            <span class="label">العب اللعبة</span>
+            <span class="hint">ابدأ رحلتك واختار صح</span>
+          </span>
+          <span class="chev" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+
+        <a class="btn btn-video" href="https://nourhan-athar.github.io/athar-game/athar-guide-video.mp4" target="_blank" rel="noopener">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="2.5" y="5" width="19" height="14" rx="4" fill="rgba(255,255,255,.28)"/>
+              <path d="M10 9.2v5.6l5-2.8-5-2.8Z" fill="#fff"/>
+            </svg>
+          </span>
+          <span class="text">
+            <span class="label">فيديو الدليل</span>
+            <span class="hint">شرح طريقة اللعب خطوة بخطوة بالصوت والصورة</span>
+          </span>
+          <span class="chev" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+
+        <a class="btn btn-guide" href="https://nourhan-athar.github.io/athar-game/athar-guide.html" target="_blank" rel="noopener">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 6.2C10.6 4.9 8.6 4.2 5.5 4.2c-.6 0-1 .4-1 1v13c0 .6.4 1 1 1 3.1 0 5.1.7 6.5 2 1.4-1.3 3.4-2 6.5-2 .6 0 1-.4 1-1v-13c0-.6-.4-1-1-1-3.1 0-5.1.7-6.5 2Z" fill="#f59e0b"/>
+              <path d="M12 6.2v15" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="text">
+            <span class="label">ملف الدليل</span>
+            <span class="hint">يفتح مباشرة على الموبايل: طريقة اللعب خطوة بخطوة</span>
+          </span>
+          <span class="chev" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      <a href="https://nourhan-athar.github.io/athar-game/athar-guide.pdf" download style="display:block;text-align:center;margin-top:2px;padding:10px;font-size:17px;font-weight:700;color:#d97706;text-decoration:underline">أو حمّل ملف الدليل PDF</a>
+      </nav>
+
+      <footer>
+        <div class="foot-line" aria-hidden="true"></div>
+        <p class="team">المجموعة الرابعة<span class="sep">•</span>تطبيقات العلوم في الحياة</p>
+        <a class="helpline" href="tel:16000" aria-label="خط نجدة الطفل 16000">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 4h4l1.5 4.5L8 10.5a12.5 12.5 0 0 0 5.5 5.5l2-2.5L20 15v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 6.2 2 2 0 0 1 5 4Z" fill="#e93d82"/>
+          </svg>
+          <span>خط نجدة الطفل:</span>
+          <span class="num">16000</span>
+        </a>
+      </footer>
+    </main>
+  </body>
+</html>
